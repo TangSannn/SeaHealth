@@ -1,0 +1,581 @@
+:root {
+    --primary: #025961;
+    /* Darker Teal for Sidebar */
+    --secondary: #edf6f9;
+    --accent: #e29578;
+    --bg-color: #f8fafc;
+    --text-color: #333;
+    --white: #ffffff;
+
+    /* Current Pastel Theme from Image */
+    --pastel-rage: #fdfcdc;
+    --pastel-consult: #e0fbf6;
+    --pastel-physic: #e2eafc;
+    --pastel-profile: #ffddd2;
+
+    /* Specific Colors form Image */
+    --card-rage-bg: #fae1dd;
+    /* Pinkish */
+    --card-consult-bg: #d8f3dc;
+    /* Greenish */
+    --card-physic-bg: #caf0f8;
+    /* Blueish */
+    --card-profile-bg: #fff;
+    /* White */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    /* Enforce Outfit */
+    background-color: var(--white);
+    color: var(--text-color);
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* Sidebar with Luxury Gradient */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #025961 0%, #004c54 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+/* Luxury Card Gradients */
+.card {
+    border-radius: 20px;
+    padding: 25px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-rage {
+    background: linear-gradient(135deg, #fae1dd 0%, #fff0ed 100%);
+    color: #555;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.card-consult {
+    background: linear-gradient(135deg, #d8f3dc 0%, #ebfbf0 100%);
+    color: #555;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.card-physic {
+    background: linear-gradient(135deg, #caf0f8 0%, #e0f7fc 100%);
+    color: #555;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.card-profile {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #eee;
+    color: #555;
+}
+
+/* Gradient Buttons */
+.btn-start-test,
+.calc-btn,
+.btn-scream {
+    background: linear-gradient(135deg, #025961 0%, #2a9d8f 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: filter 0.2s;
+}
+
+.btn-start-test:hover,
+.calc-btn:hover,
+.btn-scream:hover {
+    filter: brightness(1.1);
+}
+
+/* Specialized Button Gradients */
+.btn-bmi {
+    background: linear-gradient(135deg, #e76f51 0%, #f4a261 100%);
+}
+
+.btn-water {
+    background: linear-gradient(135deg, #4895ef 0%, #4cc9f0 100%);
+}
+
+/* Rest of Sidebar... */
+
+
+.logo-container {
+    padding: 0 10px;
+    margin-bottom: 20px;
+    /* Reduced further */
+    text-align: left;
+    /* Align left as requested */
+    display: flex;
+    align-items: center;
+    /* Ensure vertical alignment if needed */
+}
+
+.logo-text {
+    display: none;
+}
+
+.logo-img {
+    display: block;
+    max-width: 100%;
+    width: 100px !important;
+    /* Resized to 100px */
+    height: auto;
+    margin: 0;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+/* Cleanup old unused classes */
+.logo-main-text,
+.logo-sub-text {
+    display: none;
+}
+
+/* Removed .logo-circle */
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+    /* Pushes auth button down */
+}
+
+.nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.auth-btn {
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.auth-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 260px;
+    /* Width of sidebar */
+    flex-grow: 1;
+    padding: 40px 60px;
+    background-color: white;
+}
+
+/* Top Header Area */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.greeting h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.greeting p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.search-bar {
+    position: relative;
+    width: 300px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    background: #f8f9fa;
+    outline: none;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Activities */
+.section-title {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.card {
+    border-radius: 20px;
+    padding: 25px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    border: none;
+    /* No border as per image */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Pastel Card Variations */
+.card-rage {
+    background-color: #fae1dd;
+    color: #555;
+}
+
+/* Pink */
+.card-consult {
+    background-color: #d8f3dc;
+    color: #555;
+}
+
+/* Green */
+.card-physic {
+    background-color: #caf0f8;
+    color: #555;
+}
+
+/* Blue */
+.card-profile {
+    border: 1px solid #eee;
+    background-color: #fff;
+    color: #555;
+}
+
+/* White Outline */
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+/* Hero Quote (Self Help) */
+.hero-quote {
+    background: linear-gradient(135deg, #025961 0%, #2a9d8f 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-quote blockquote {
+    font-size: 1.3rem;
+    font-style: italic;
+    max-width: 70%;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-start-test {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 80px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        margin-left: 80px;
+        padding: 20px;
+    }
+
+    .nav-text,
+    .greeting,
+    .search-bar,
+    .auth-btn span {
+        display: none;
+    }
+
+    .logo-circle {
+        margin: 0 auto 40px;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 15px;
+    }
+}
+
+/* Physical Health Page */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.calc-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.calc-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.calc-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-bmi {
+    background-color: #e76f51;
+}
+
+.btn-water {
+    background-color: #4895ef;
+}
+
+/* Global Form Polish */
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+
+/* Rage Room UI */
+.rage-box {
+    background: white;
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.rage-percentage {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+/* btn-scream is already defined with gradient above, removing duplicate/conflicting rule but keeping specific layout properties if any. 
+   Actually, the top definition handles colors. We just need layout here if extra.
+   Merging layout into a cleaner rule or just removing the color override. */
+.btn-scream {
+    /* Layout properties that might be specific */
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    /* ensure no background override */
+}
+
+/* Auth Page */
+.auth-container {
+    display: flex;
+    height: 100vh;
+}
+
+.auth-sidebar {
+    width: 260px;
+    /* Match main sidebar */
+    background: linear-gradient(180deg, #025961 0%, #004c54 100%);
+    /* Applied Luxury Gradient */
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    color: white;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.auth-main {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+}
+
+/* TAB STYLE FIX IS HERE */
+.tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 1px solid #eee;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+}
+
+.tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 6px 15px rgba(2, 89, 97, 0.3);
+}
+
+/* Global Navigation Buttons (Back & Home) */
+.page-nav {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-back,
+.nav-home {
+    text-decoration: none;
+    color: var(--primary);
+    background: white;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.nav-back:hover,
+.nav-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: var(--primary);
+    color: white;
+}
